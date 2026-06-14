@@ -1,0 +1,46 @@
+{
+  "rules": {
+    "systems": {
+      "$systemId": {
+        ".read": "auth != null && (
+          root.child('users').child(auth.uid).child('systems').child($systemId).exists()
+          || root.child('users').child(auth.uid).child('role').val() === 'admin'
+        )",
+        ".write": "auth != null && (
+          root.child('users').child(auth.uid).child('systems').child($systemId).exists()
+          || root.child('users').child(auth.uid).child('role').val() === 'admin'
+        )",
+        "sensors": {
+          ".read": "auth != null",
+          ".write": "auth != null"
+        },
+        "commands": {
+          ".read": "auth != null",
+          ".write": "auth != null"
+        },
+        "equipment": {
+          ".read": "auth != null",
+          ".write": "auth != null"
+        },
+        "config": {
+          ".read": "auth != null",
+          ".write": "auth != null"
+        },
+        "alerts": {
+          ".read": "auth != null",
+          ".write": "auth != null"
+        },
+        "logs": {
+          ".read": "auth != null",
+          ".write": "auth != null"
+        }
+      }
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    }
+  }
+}
