@@ -11,7 +11,7 @@ function formatTimeAgo(ts) {
 }
 
 export default function Pumps() {
-  const { activeCrop, activeStage, sensors, equipment, setEquipment, addLog, addToast, autoMode } = useContext(AppContext);
+  const { activeCrop, activeStage, sensors, equipment, setEquipment, addLog, addToast } = useContext(AppContext);
   const stage = CROPS[activeCrop].stages[activeStage];
 
   const manualDose = (pumpKey, pumpName, effect) => {

@@ -2,7 +2,7 @@ import React, { useContext } from 'react';
 import { AppContext } from '../App';
 import {
   LayoutDashboard, Wind, Droplets, FileText,
-  Sprout, Menu, Leaf, X
+  Sprout, Menu, Leaf
 } from 'lucide-react';
 
 const navItems = [
