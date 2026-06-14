@@ -5,6 +5,7 @@ const rateLimit = require('express-rate-limit');
 require('dotenv').config();
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 4000;
 
 app.use(helmet());
@@ -50,7 +51,7 @@ try {
   app.use('/api/history', require('./routes/history'));
   console.log('✅ Routes: /api/history loaded');
 } catch (e) {
-  console.warn('⚠️  History routes error:', e.message);
+  console.warn('⚠️  History routes error:', e);
 }
 
 try {
